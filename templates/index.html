@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF to MP3 Converter</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        #loading {
+            text-align: center;
+        }
+        #loading p {
+            font-size: 1.2em;
+        }
+        select, input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+        input[type="submit"] {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="upload-container">
+        <h1>PDF to MP3 Converter</h1>
+        <p>Upload your PDF and choose a voice to convert it into an audiobook.</p>
+        <form id="upload-form" action="/upload" method="post" enctype="multipart/form-data">
+            
+            <label for="pdf_file">1. Upload your PDF file:</label>
+            <input type="file" name="pdf_file" id="pdf_file" accept=".pdf" required>
+            
+            <!-- This dropdown is now populated by the server -->
+            <label for="voice">2. Select a voice:</label>
+            <select name="voice" id="voice">
+                {% for voice in voices %}
+                    <option value="{{ voice.id }}">{{ voice.name }}</option>
+                {% else %}
+                    <option value="">No voices found on this system</option>
+                {% endfor %}
+            </select>
+
+            <input type="submit" value="Convert and Download MP3">
+        </form>
+    </div>
+
+    <div id="loading" style="display: none;">
+        <h2>Processing your PDF...</h2>
+        <p>This may take a few minutes for large books. Your download will start automatically.</p>
+    </div>
+
+    <script>
+        document.getElementById('upload-form').addEventListener('submit', function() {
+            document.getElementById('upload-container').style.display = 'none';
+            document.getElementById('loading').style.display = 'block';
+        });
+    </script>
+
+</body>
+</html>
